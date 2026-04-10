@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="爆炒江湖 BCST 人格测试 — 仅供娱乐" />
+  <title>BCST 爆炒人格测试</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <span class="logo">BCST</span>
+      <span class="tagline">爆炒江湖・恶搞人格测试</span>
+    </header>
+
+    <main class="main">
+      <section id="screen-home" class="screen" aria-label="首页">
+        <div class="hero">
+          <h1 class="hero__title">MBTI 过时了，<br />BCST 来了。</h1>
+          <p class="hero__sub">全选完才会放行。小破炒可以离谱，题目得做完。</p>
+          <button type="button" class="btn btn--primary" id="btn-start">开始测试</button>
+        </div>
+        <p class="fineprint">本测试仅供娱乐，不当诊断、不当人生判决书。</p>
+      </section>
+
+      <section id="screen-quiz" class="screen screen--quiz" aria-label="答题" hidden>
+        <div class="quiz-page">
+          <p class="quiz-hint">二十一题一字排开，漏选一道系统就跟你装失忆——想看出结果，就老老实实点满再提交。</p>
+          <div id="questions-list" class="questions-list"></div>
+        </div>
+        <div class="quiz-sticky" aria-label="答题操作栏">
+          <div class="quiz-sticky__inner">
+            <button type="button" class="btn btn--ghost btn--small" id="btn-back-home">返回首页</button>
+            <div class="quiz-sticky__progress">
+              <div class="progress-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progress-bar"></div>
+              </div>
+              <span class="progress-text" id="progress-text">0 / 21</span>
+            </div>
+            <button type="button" class="btn btn--primary btn--small" id="btn-submit" disabled>提交并查看结果</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-result" class="screen" aria-label="结果" hidden>
+        <div class="result-inner">
+          <p class="result-tease" id="result-tease">怎么样，被开业结束碰瓷了吧？</p>
+
+          <div class="result-visual" id="result-visual" data-type="">
+            <div class="result-visual__placeholder" id="result-placeholder">
+              <span class="result-visual__code" id="result-type-code">TYPE</span>
+              <span class="result-visual__hint">人格配图占位<br />将 <code>PENG.png</code> 等同名图放入 <code>images/</code> 文件夹即可自动显示</span>
+            </div>
+            <img class="result-visual__img" id="result-type-img" alt="" hidden decoding="async" />
+          </div>
+
+          <h2 class="result-type" id="result-type-name">主类型</h2>
+          <p class="result-match" id="result-match">匹配度 0%</p>
+          <p class="result-note" id="result-note"></p>
+          <p class="result-egg" id="result-egg"></p>
+          <div class="result-desc" id="result-desc"></div>
+          <p class="result-second" id="result-second" hidden></p>
+
+          <h3 class="result-section-title">该人格的简单解读</h3>
+          <p class="fineprint result-section-note">（上方「匹配度」与正文即解读；十五维条形图本版不展示。）</p>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn--primary" id="btn-retry">重新测试</button>
+            <button type="button" class="btn btn--ghost" id="btn-home">回到首页</button>
+          </div>
+          <p class="fineprint">友情提示：本测试仅供娱乐，别拿它当诊断、面试、相亲、分手、招魂、算命或人生判决书。</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
